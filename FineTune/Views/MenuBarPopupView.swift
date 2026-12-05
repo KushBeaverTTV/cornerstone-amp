@@ -123,6 +123,13 @@ struct MenuBarPopupView: View {
             }
             .padding(.bottom, DesignTokens.Spacing.xs)
 
+            MasterBoostRow(
+                value: Binding(
+                    get: { Double(audioEngine.masterBoost) },
+                    set: { audioEngine.setMasterBoost(Float($0)) }
+                )
+            )
+
             ScrollViewReader { proxy in
                 ScrollView {
                     mainContent(scrollProxy: proxy)

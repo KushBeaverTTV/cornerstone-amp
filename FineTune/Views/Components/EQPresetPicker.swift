@@ -127,7 +127,7 @@ private struct BuiltInPresetItemView: View {
             if isSelected {
                 Image(systemName: "checkmark")
                     .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(DesignTokens.Colors.accentPrimary)
             }
         }
     }
@@ -150,7 +150,7 @@ private struct UserPresetItemView: View {
             if isSelected {
                 Image(systemName: "checkmark")
                     .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(DesignTokens.Colors.accentPrimary)
             }
             if let userID = item.userPresetID {
                 Button {
