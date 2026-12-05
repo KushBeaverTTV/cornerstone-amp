@@ -659,12 +659,21 @@ final class AudioEngine {
     // MARK: - Master Boost
 
     /// Gain applied to every app on top of its own volume and boost.
-    var masterBoost: Float { settingsManager.appSettings.masterBoost }
+    /// Held at 150% after every launch until the speaker warning is confirmed.
+    var masterBoost: Float {
+        AppSettings.allowedMasterBoost(settingsManager.appSettings.masterBoost, highBoostUnlocked: highBoostUnlocked)
+    }
+
+    /// True once the speaker warning has been confirmed in this launch. Never saved.
+    private(set) var highBoostUnlocked = false
+
+    func unlockHighBoost() {
+        highBoostUnlocked = true
+    }
 
     func setMasterBoost(_ value: Float) {
-        let range = AppSettings.masterBoostRange
         var appSettings = settingsManager.appSettings
-        appSettings.masterBoost = value.isFinite ? min(max(value, range.lowerBound), range.upperBound) : 1.0
+        appSettings.masterBoost = AppSettings.allowedMasterBoost(value, highBoostUnlocked: highBoostUnlocked)
         settingsManager.appSettings = appSettings
         for (pid, tap) in taps {
             tap.volume = effectiveVolume(for: pid, deviceUIDs: tap.currentDeviceUIDs)
@@ -691,7 +700,7 @@ final class AudioEngine {
     /// because per-device software gain has no unambiguous meaning across fan-out.
     private func effectiveVolume(for pid: pid_t, deviceUIDs: [String]? = nil) -> Float {
         let appGain = volumeState.getVolume(for: pid) * volumeState.getBoost(for: pid).rawValue
-            * settingsManager.appSettings.masterBoost
+            * masterBoost
 
         guard let resolvedUIDs = deviceUIDs, resolvedUIDs.count == 1,
               let primaryUID = resolvedUIDs.first,

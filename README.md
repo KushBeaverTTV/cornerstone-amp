@@ -7,7 +7,7 @@ Cornerstone Amp is a fork of [FineTune](https://github.com/ronitsingh10/FineTune
 ## What this fork changes
 
 - **Cornerstone Look**: true black panels, yellow accents and meters, white text, sharp corners. Switch it off in Settings → General to follow macOS light, dark and accent color.
-- **All Apps boost**: one slider at the top of the popup that makes every app louder, 100% to 400%, on top of each app's own volume and boost.
+- **All Apps boost**: one slider at the top of the popup that makes every app louder, 100% to 200%, on top of each app's own volume and boost. It stops at 150% until you confirm a speaker warning, once each time the app starts.
 - **Own identity**: its own name, icon, app ID (`com.cornerstone.amp`), settings folder and `cornerstone-amp://` URL scheme, so it can sit beside FineTune.
 - **No updater**: FineTune's update feed is removed so the original cannot replace this build.
 
