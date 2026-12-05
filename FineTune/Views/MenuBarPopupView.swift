@@ -128,8 +128,8 @@ struct MenuBarPopupView: View {
                     get: { Double(audioEngine.masterBoost) },
                     set: { audioEngine.setMasterBoost(Float($0)) }
                 ),
-                highBoostUnlocked: audioEngine.highBoostUnlocked,
-                onUnlock: { audioEngine.unlockHighBoost() }
+                ceiling: audioEngine.boostCeiling,
+                onUnlock: { audioEngine.raiseBoostCeiling() }
             )
 
             ScrollViewReader { proxy in
