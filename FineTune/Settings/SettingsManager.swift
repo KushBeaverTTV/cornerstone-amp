@@ -58,16 +58,37 @@ nonisolated struct AppSettings: Codable, Equatable {
 
     // Cornerstone
     var cornerstoneLook: Bool = true               // Black, yellow and white look; off follows macOS
-    var masterBoost: Float = 1.0                   // Gain applied to every app on top of its own (1.0...2.0)
+    var masterBoost: Float = 1.0                   // Gain applied to every app on top of its own (1.0...2.5)
 
-    static let masterBoostRange: ClosedRange<Float> = 1.0...2.0
-    /// Highest master boost allowed until the speaker warning is confirmed, once per launch.
-    static let masterBoostSafeLimit: Float = 1.5
+    /// How much total boost (all-apps × per-app) is allowed. Resets to `.safe` every launch; never saved.
+    enum BoostCeiling: Int, Comparable {
+        case safe      // 150%, no warning needed
+        case high      // 200%, after the speaker warning
+        case nuclear   // 250%, after a second warning
 
-    static func allowedMasterBoost(_ value: Float, highBoostUnlocked: Bool) -> Float {
+        var limit: Float {
+            switch self {
+            case .safe: 1.5
+            case .high: 2.0
+            case .nuclear: 2.5
+            }
+        }
+
+        var next: BoostCeiling? { BoostCeiling(rawValue: rawValue + 1) }
+
+        static func < (lhs: BoostCeiling, rhs: BoostCeiling) -> Bool { lhs.rawValue < rhs.rawValue }
+    }
+
+    static func allowedMasterBoost(_ value: Float, ceiling: BoostCeiling) -> Float {
         guard value.isFinite else { return 1.0 }
-        let ceiling = highBoostUnlocked ? masterBoostRange.upperBound : masterBoostSafeLimit
-        return min(max(value, masterBoostRange.lowerBound), ceiling)
+        return min(max(value, 1.0), ceiling.limit)
+    }
+
+    /// Boost one app actually gets: its own 1x–4x times the all-apps boost, never past the ceiling.
+    static func totalBoost(appBoost: Float, masterBoost: Float, ceiling: BoostCeiling) -> Float {
+        let master = allowedMasterBoost(masterBoost, ceiling: ceiling)
+        guard appBoost.isFinite else { return master }
+        return min(max(appBoost, 1.0) * master, ceiling.limit)
     }
 
     init() {}
@@ -94,7 +115,7 @@ nonisolated struct AppSettings: Codable, Equatable {
         popupSize = try c.decodeIfPresent(MenuBarPopupSize.self, forKey: .popupSize) ?? .comfortable
         cornerstoneLook = try c.decodeIfPresent(Bool.self, forKey: .cornerstoneLook) ?? true
         let boost = try c.decodeIfPresent(Float.self, forKey: .masterBoost) ?? 1.0
-        masterBoost = Self.allowedMasterBoost(boost, highBoostUnlocked: true)
+        masterBoost = Self.allowedMasterBoost(boost, ceiling: .nuclear)
     }
 }
 

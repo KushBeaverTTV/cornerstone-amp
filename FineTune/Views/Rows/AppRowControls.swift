@@ -67,6 +67,9 @@ struct AppRowControls: View {
 
     var body: some View {
         HStack(spacing: DesignTokens.Spacing.sm) {
+            // Boost chevrons
+            BoostChevrons(level: boost, onTap: { onBoostChange(boost.next) })
+
             // Mute button
             MuteButton(isMuted: showMutedIcon, levelFraction: sliderValue) {
                 if showMutedIcon {
