@@ -127,7 +127,9 @@ struct MenuBarPopupView: View {
                 value: Binding(
                     get: { Double(audioEngine.masterBoost) },
                     set: { audioEngine.setMasterBoost(Float($0)) }
-                )
+                ),
+                highBoostUnlocked: audioEngine.highBoostUnlocked,
+                onUnlock: { audioEngine.unlockHighBoost() }
             )
 
             ScrollViewReader { proxy in
