@@ -109,9 +109,6 @@ struct AppRowControls: View {
                 isRowFocused: isRowFocused
             )
 
-            // Boost chevrons
-            BoostChevrons(level: boost, onTap: { onBoostChange(boost.next) })
-
             DevicePicker(
                 devices: devices,
                 deviceIconOverrides: deviceIconOverrides,
