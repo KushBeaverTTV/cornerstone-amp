@@ -96,7 +96,7 @@ nonisolated struct AppSettings: Codable, Equatable {
 @MainActor
 final class SettingsManager {
     private var settings: Settings {
-        didSet { CornerstoneTheme.isOn = settings.appSettings.cornerstoneLook }
+        didSet { CornerstoneTheme.apply(settings.appSettings.cornerstoneLook) }
     }
     private var saveTask: Task<Void, Never>?
     private let settingsURL: URL
