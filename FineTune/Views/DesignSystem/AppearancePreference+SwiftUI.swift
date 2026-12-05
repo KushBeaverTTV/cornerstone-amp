@@ -8,6 +8,7 @@ extension AppearancePreference {
     /// Forums 658818). Live system flips are picked up via `WindowAppearanceBridge`.
     @MainActor
     var swiftUIColorScheme: ColorScheme? {
+        if CornerstoneTheme.isOn { return .dark }
         switch self {
         case .system:
             let match = NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua])

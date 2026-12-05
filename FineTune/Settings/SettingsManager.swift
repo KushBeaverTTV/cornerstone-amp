@@ -56,6 +56,12 @@ nonisolated struct AppSettings: Codable, Equatable {
     // Popup
     var popupSize: MenuBarPopupSize = .comfortable  // Overall menu bar popup size and density
 
+    // Cornerstone
+    var cornerstoneLook: Bool = true               // Black, yellow and white look; off follows macOS
+    var masterBoost: Float = 1.0                   // Gain applied to every app on top of its own (1.0...4.0)
+
+    static let masterBoostRange: ClosedRange<Float> = 1.0...4.0
+
     init() {}
 
     mutating func setUnifiedLoudnessEnabled(_ enabled: Bool) {
@@ -78,6 +84,9 @@ nonisolated struct AppSettings: Codable, Equatable {
         customShortcuts = try c.decodeIfPresent([String: ShortcutCodable].self, forKey: .customShortcuts) ?? [:]
         appearance = try c.decodeIfPresent(AppearancePreference.self, forKey: .appearance) ?? .system
         popupSize = try c.decodeIfPresent(MenuBarPopupSize.self, forKey: .popupSize) ?? .comfortable
+        cornerstoneLook = try c.decodeIfPresent(Bool.self, forKey: .cornerstoneLook) ?? true
+        let boost = try c.decodeIfPresent(Float.self, forKey: .masterBoost) ?? 1.0
+        masterBoost = boost.isFinite ? min(max(boost, Self.masterBoostRange.lowerBound), Self.masterBoostRange.upperBound) : 1.0
     }
 }
 
@@ -86,7 +95,9 @@ nonisolated struct AppSettings: Codable, Equatable {
 @Observable
 @MainActor
 final class SettingsManager {
-    private var settings: Settings
+    private var settings: Settings {
+        didSet { CornerstoneTheme.isOn = settings.appSettings.cornerstoneLook }
+    }
     private var saveTask: Task<Void, Never>?
     private let settingsURL: URL
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "FineTune", category: "SettingsManager")

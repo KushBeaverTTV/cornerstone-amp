@@ -68,6 +68,7 @@ extension AppearancePreference {
     /// the app hosts (popup, popover, HUD).
     /// `.aqua` available since macOS 10.9; `.darkAqua` since 10.14.
     var nsAppearance: NSAppearance? {
+        if CornerstoneTheme.isOn { return NSAppearance(named: .darkAqua) }
         switch self {
         case .system: return nil
         case .light: return NSAppearance(named: .aqua)

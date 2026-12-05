@@ -35,7 +35,7 @@ private struct ThemeTile: View {
                 .overlay {
                     RoundedRectangle(cornerRadius: 6, style: .continuous)
                         .strokeBorder(
-                            isSelected ? Color.accentColor : Color(nsColor: .separatorColor),
+                            isSelected ? DesignTokens.Colors.accentPrimary : Color(nsColor: .separatorColor),
                             lineWidth: isSelected ? 2 : 0.5
                         )
                 }
@@ -142,7 +142,7 @@ private struct PopupSizeTile: View {
                 .overlay {
                     RoundedRectangle(cornerRadius: 6, style: .continuous)
                         .strokeBorder(
-                            isSelected ? Color.accentColor : Color(nsColor: .separatorColor),
+                            isSelected ? DesignTokens.Colors.accentPrimary : Color(nsColor: .separatorColor),
                             lineWidth: isSelected ? 2 : 0.5
                         )
                 }
@@ -224,7 +224,7 @@ private struct PopupSizeMockup: View {
 
 private struct MockDeviceRow: View {
     private static let element = Color.secondary.opacity(0.55)
-    private static let badge = Color.accentColor.opacity(0.6)
+    private static let badge = DesignTokens.Colors.accentPrimary.opacity(0.6)
 
     var body: some View {
         HStack(spacing: 2) {

@@ -452,7 +452,7 @@ private struct DevicePickerRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: 5)
-                    .fill(isHovered && !isDisabled ? Color.accentColor.opacity(0.15) : Color.clear)
+                    .fill(isHovered && !isDisabled ? DesignTokens.Colors.accentPrimary.opacity(0.15) : Color.clear)
             )
             .contentShape(Rectangle())
         }
