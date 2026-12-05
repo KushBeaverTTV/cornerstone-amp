@@ -659,7 +659,7 @@ final class AudioEngine {
     // MARK: - Master Boost
 
     /// Gain applied to every app on top of its own volume and boost.
-    /// Held at 150% after every launch until a speaker warning is confirmed.
+    /// Held at 300% after every launch until the speaker warning is confirmed.
     var masterBoost: Float {
         AppSettings.allowedMasterBoost(settingsManager.appSettings.masterBoost, ceiling: boostCeiling)
     }

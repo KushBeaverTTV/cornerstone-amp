@@ -58,19 +58,17 @@ nonisolated struct AppSettings: Codable, Equatable {
 
     // Cornerstone
     var cornerstoneLook: Bool = true               // Black, yellow and white look; off follows macOS
-    var masterBoost: Float = 1.0                   // Gain applied to every app on top of its own (1.0...2.5)
+    var masterBoost: Float = 1.0                   // Gain applied to every app on top of its own (1.0...3.6)
 
     /// How much total boost (all-apps × per-app) is allowed. Resets to `.safe` every launch; never saved.
     enum BoostCeiling: Int, Comparable {
-        case safe      // 150%, no warning needed
-        case high      // 200%, after the speaker warning
-        case nuclear   // 250%, after a second warning
+        case safe      // 300%, no warning needed
+        case high      // 360%, after the speaker warning
 
         var limit: Float {
             switch self {
-            case .safe: 1.5
-            case .high: 2.0
-            case .nuclear: 2.5
+            case .safe: 3.0
+            case .high: 3.6
             }
         }
 
@@ -115,7 +113,7 @@ nonisolated struct AppSettings: Codable, Equatable {
         popupSize = try c.decodeIfPresent(MenuBarPopupSize.self, forKey: .popupSize) ?? .comfortable
         cornerstoneLook = try c.decodeIfPresent(Bool.self, forKey: .cornerstoneLook) ?? true
         let boost = try c.decodeIfPresent(Float.self, forKey: .masterBoost) ?? 1.0
-        masterBoost = Self.allowedMasterBoost(boost, ceiling: .nuclear)
+        masterBoost = Self.allowedMasterBoost(boost, ceiling: .high)
     }
 }
 
