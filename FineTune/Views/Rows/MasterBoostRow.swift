@@ -5,6 +5,11 @@ import SwiftUI
 struct MasterBoostRow: View {
     @Binding var value: Double
 
+    /// Height the row takes from the popup, so the scroll area can give it back.
+    static var reservedHeight: CGFloat {
+        DesignTokens.Dimensions.rowContentHeight + 8 + DesignTokens.Spacing.sm
+    }
+
     private var range: ClosedRange<Double> {
         Double(AppSettings.masterBoostRange.lowerBound)...Double(AppSettings.masterBoostRange.upperBound)
     }

@@ -135,7 +135,7 @@ struct MenuBarPopupView: View {
                     mainContent(scrollProxy: proxy)
                 }
                 .scrollIndicators(.never)
-                .frame(maxHeight: popupDimensions.maxContentHeight)
+                .frame(maxHeight: popupDimensions.maxContentHeight - MasterBoostRow.reservedHeight)
                 .onChange(of: selectedRow) { _, newFocus in
                     guard let newFocus else { return }
                     withAnimation(DesignTokens.Animation.hover) {
