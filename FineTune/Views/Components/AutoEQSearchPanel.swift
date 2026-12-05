@@ -583,7 +583,7 @@ struct AutoEQSearchPanel: View {
                 if isSelected {
                     Image(systemName: "checkmark")
                         .font(.system(size: 10, weight: .bold))
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(DesignTokens.Colors.accentPrimary)
                 }
             }
         }
@@ -709,7 +709,7 @@ struct AutoEQSearchPanel: View {
     }
 
     private func rowHighlight(for itemID: String, isHovered: Bool) -> Color {
-        (isHovered || isHighlighted(itemID)) ? Color.accentColor.opacity(0.15) : Color.clear
+        (isHovered || isHighlighted(itemID)) ? DesignTokens.Colors.accentPrimary.opacity(0.15) : Color.clear
     }
 
     private func starColor(isFavorited: Bool, isStarHovered: Bool) -> Color {
