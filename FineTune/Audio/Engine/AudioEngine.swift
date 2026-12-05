@@ -702,8 +702,8 @@ final class AudioEngine {
     /// device's software gain; multi-destination routing keeps `appGain` alone
     /// because per-device software gain has no unambiguous meaning across fan-out.
     private func effectiveVolume(for pid: pid_t, deviceUIDs: [String]? = nil) -> Float {
-        let appGain = volumeState.getVolume(for: pid) * volumeState.getBoost(for: pid).rawValue
-            * masterBoost
+        // Cornerstone Amp has one boost for all apps; FineTune's per-app 1x-4x boost is not applied.
+        let appGain = volumeState.getVolume(for: pid) * masterBoost
 
         guard let resolvedUIDs = deviceUIDs, resolvedUIDs.count == 1,
               let primaryUID = resolvedUIDs.first,
