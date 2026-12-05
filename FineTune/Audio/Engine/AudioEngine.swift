@@ -667,8 +667,11 @@ final class AudioEngine {
     /// True once the speaker warning has been confirmed in this launch. Never saved.
     private(set) var highBoostUnlocked = false
 
+    /// Unlocking never raises the volume by itself: the boost stays where it was held.
     func unlockHighBoost() {
+        let held = masterBoost
         highBoostUnlocked = true
+        setMasterBoost(held)
     }
 
     func setMasterBoost(_ value: Float) {
