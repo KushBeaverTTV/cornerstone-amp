@@ -50,12 +50,10 @@ struct MasterBoostRow: View {
     private var warning: some View {
         if let next = ceiling.next {
             HStack(spacing: DesignTokens.Spacing.sm) {
-                Image(systemName: next == .nuclear ? "flame.fill" : "exclamationmark.triangle.fill")
+                Image(systemName: "exclamationmark.triangle.fill")
                     .font(.system(size: 12))
                     .foregroundStyle(DesignTokens.Colors.accentPrimary)
-                Text(next == .nuclear
-                    ? "Nuclear: \(percent(next)) can blow speakers. Only when you must."
-                    : "Above \(percent(ceiling)) can damage speakers and hearing.")
+                Text("Above \(percent(ceiling)) can damage speakers and hearing.")
                     .font(.system(size: 11))
                     .foregroundStyle(DesignTokens.Colors.textPrimary)
                     .lineLimit(1)
@@ -101,8 +99,8 @@ struct MasterBoostRow: View {
                 .help("Back to 100%")
             if let next = ceiling.next {
                 Button(
-                    next == .nuclear ? "Nuclear: allow \(percent(next))" : "Allow more than \(percent(ceiling))",
-                    systemImage: next == .nuclear ? "flame.fill" : "lock.fill"
+                    "Allow more than \(percent(ceiling))",
+                    systemImage: "lock.fill"
                 ) { isConfirming = true }
                     .labelStyle(.iconOnly)
                     .buttonStyle(.plain)
