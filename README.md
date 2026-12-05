@@ -1,12 +1,30 @@
-<img src="assets/icon.png" width="170" height="170" alt="FineTune app icon" align="left"/>
+# Cornerstone Amp
 
-<h3>FineTune</h3>
+Per-app and all-apps volume boost for macOS, in the Cornerstone black, yellow and white look.
 
-Control the volume of every app independently, boost quiet ones up to 4x, route audio to different speakers, and shape your sound with EQ and headphone correction. Lives in your menu bar. Free and open-source.
+Cornerstone Amp is a fork of [FineTune](https://github.com/ronitsingh10/FineTune) by Ronit Singh, used and shared under the [GPL-3.0](LICENSE). The audio engine is FineTune's work.
 
-<a href="https://github.com/ronitsingh10/FineTune/releases/latest/download/FineTune.dmg"><img src="assets/download-badge.svg" alt="Download for macOS" height="48"/></a>
+## What this fork changes
 
-<br clear="all"/>
+- **Cornerstone Look**: true black panels, yellow accents and meters, white text, sharp corners. Switch it off in Settings → General to follow macOS light, dark and accent color.
+- **All Apps boost**: one slider at the top of the popup that makes every app louder, 100% to 400%, on top of each app's own volume and boost.
+- **Own identity**: its own name, icon, app ID (`com.cornerstone.amp`), settings folder and `cornerstone-amp://` URL scheme, so it can sit beside FineTune.
+- **No updater**: FineTune's update feed is removed so the original cannot replace this build.
+
+## Install
+
+1. Download `CornerstoneAmp.dmg` from [Releases](https://github.com/KushBeaverTTV/cornerstone-amp/releases) and drag the app into Applications.
+2. The build is not signed with an Apple Developer ID, so run this once in Terminal:
+   ```
+   xattr -dr com.apple.quarantine "/Applications/Cornerstone Amp.app"
+   ```
+3. Open it and allow **Screen & System Audio Recording** when macOS asks.
+
+Requires macOS 15.4 or later.
+
+---
+
+The original FineTune README follows.
 
 <p align="center">
   <a href="https://github.com/ronitsingh10/FineTune/releases/latest"><img src="https://img.shields.io/github/v/release/ronitsingh10/FineTune?style=for-the-badge&labelColor=1c1c1e&color=0A84FF&logo=github&logoColor=white" alt="Latest Release"></a>

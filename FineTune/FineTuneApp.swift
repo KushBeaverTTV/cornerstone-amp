@@ -219,6 +219,11 @@ struct FineTuneApp: App {
             hud: hud
         )
         _menuBarPopupController = State(initialValue: popupController)
+
+        // Screenshot aid for CI: open the popup shortly after launch.
+        if ProcessInfo.processInfo.environment["CORNERSTONE_AMP_DEMO"] == "popup" {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4) { popupController.toggle() }
+        }
         _shortcutsRegistry = State(initialValue: registry)
         _resolver = State(initialValue: resolver)
 
