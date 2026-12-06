@@ -57,6 +57,18 @@ jobs:
           screencapture -x build/shots/popup-macos-look.png
           kill $PID || true
 
+      - name: Icon as Finder shows it
+        continue-on-error: true
+        run: |
+          cat > /tmp/icon.swift <<'SWIFT'
+          import AppKit
+          let icon = NSWorkspace.shared.icon(forFile: CommandLine.arguments[1])
+          icon.size = NSSize(width: 512, height: 512)
+          let rep = NSBitmapImageRep(data: icon.tiffRepresentation!)!
+          try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: CommandLine.arguments[2]))
+          SWIFT
+          swift /tmp/icon.swift "build/dmg/Cornerstone Amp.app" build/shots/icon.png
+
       - name: Make DMG
         run: |
           ln -s /Applications build/dmg/Applications
