@@ -19,8 +19,8 @@ final class UpdateManager: NSObject, ObservableObject {
         )
         super.init()
 
-        // Start updater to enable manual checks, but don't trigger auto-check UI
-        try? updaterController.updater.start()
+        // Cornerstone Amp never starts the updater: FineTune's update feed would
+        // replace this build with the original app.
 
         // Observe when updates can be checked
         updaterController.updater.publisher(for: \.canCheckForUpdates)

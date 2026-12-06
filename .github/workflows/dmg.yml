@@ -1,0 +1,82 @@
+name: DMG
+
+on:
+  push:
+    branches: [cornerstone]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dmg:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Build release app (ad-hoc signed)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project FineTune.xcodeproj \
+            -scheme FineTune \
+            -configuration Release \
+            -derivedDataPath build/dd \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGN_IDENTITY=- \
+            CODE_SIGNING_REQUIRED=NO | tail -20
+          mkdir -p build/dmg
+          cp -R build/dd/Build/Products/Release/FineTune.app "build/dmg/Cornerstone Amp.app"
+          codesign --force --deep --sign - "build/dmg/Cornerstone Amp.app"
+          codesign --verify --deep --strict "build/dmg/Cornerstone Amp.app"
+          lipo -archs "build/dmg/Cornerstone Amp.app/Contents/MacOS/"*
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" -c "Print :CFBundleDisplayName" "build/dmg/Cornerstone Amp.app/Contents/Info.plist"
+          ! /usr/libexec/PlistBuddy -c "Print :SUFeedURL" "build/dmg/Cornerstone Amp.app/Contents/Info.plist" 2>/dev/null
+
+      - name: Screenshots
+        continue-on-error: true
+        run: |
+          mkdir -p build/shots
+          APP="build/dmg/Cornerstone Amp.app/Contents/MacOS/FineTune"
+          CORNERSTONE_AMP_DEMO=popup "$APP" & PID=$!
+          sleep 12
+          screencapture -x build/shots/popup.png
+          kill -0 $PID && echo "app still running"
+          kill $PID || true
+          sleep 2
+          mkdir -p "$HOME/Library/Application Support/CornerstoneAmp"
+          echo '{"version":12,"appSettings":{"cornerstoneLook":false}}' > "$HOME/Library/Application Support/CornerstoneAmp/settings.json"
+          CORNERSTONE_AMP_DEMO=popup "$APP" & PID=$!
+          sleep 12
+          screencapture -x build/shots/popup-macos-look.png
+          kill $PID || true
+
+      - name: Icon as Finder shows it
+        continue-on-error: true
+        run: |
+          cat > /tmp/icon.swift <<'SWIFT'
+          import AppKit
+          let icon = NSWorkspace.shared.icon(forFile: CommandLine.arguments[1])
+          icon.size = NSSize(width: 512, height: 512)
+          let rep = NSBitmapImageRep(data: icon.tiffRepresentation!)!
+          try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: CommandLine.arguments[2]))
+          SWIFT
+          swift /tmp/icon.swift "build/dmg/Cornerstone Amp.app" build/shots/icon.png
+
+      - name: Make DMG
+        run: |
+          ln -s /Applications build/dmg/Applications
+          hdiutil create -volname "Cornerstone Amp" -srcfolder build/dmg -ov -format UDZO build/CornerstoneAmp.dmg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cornerstone-amp
+          path: |
+            build/CornerstoneAmp.dmg
+            build/shots

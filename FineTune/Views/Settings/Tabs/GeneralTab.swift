@@ -38,7 +38,7 @@ struct GeneralTab: View {
         SettingsSection("General") {
             SettingsRow(
                 "Launch at Login",
-                description: "Start FineTune when you log in"
+                description: "Start Cornerstone Amp when you log in"
             ) {
                 Toggle("", isOn: $settings.appSettings.launchAtLogin)
                     .toggleStyle(.switch)
@@ -47,10 +47,24 @@ struct GeneralTab: View {
             }
             SettingsRowDivider()
             SettingsRow(
+                "Cornerstone Look",
+                description: "Black, yellow and white. Switch off to follow macOS."
+            ) {
+                Toggle("", isOn: $settings.appSettings.cornerstoneLook)
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+                    .labelsHidden()
+            }
+            SettingsRowDivider()
+            SettingsRow(
                 "Theme",
-                description: "Match macOS, or lock to Light or Dark"
+                description: settings.appSettings.cornerstoneLook
+                    ? "Used when Cornerstone Look is off"
+                    : "Match macOS, or lock to Light or Dark"
             ) {
                 ThemeTilePicker(selection: $settings.appSettings.appearance)
+                    .disabled(settings.appSettings.cornerstoneLook)
+                    .opacity(settings.appSettings.cornerstoneLook ? 0.45 : 1)
             }
             SettingsRowDivider()
             SettingsRow(

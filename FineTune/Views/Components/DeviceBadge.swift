@@ -3,7 +3,7 @@ import SwiftUI
 import AppKit
 
 /// Circular tinted badge that replaces the leading radio button on a device row.
-/// Selected state uses a gradient of `Color.accentColor` so it follows the user's
+/// Selected state uses a gradient of `DesignTokens.Colors.accentPrimary` so it follows the user's
 /// system accent at full scope. Unselected state uses a monochrome fill from
 /// `DesignTokens.Colors.deviceBadgeMonoFill`.
 ///
@@ -31,8 +31,8 @@ struct DeviceBadge: View {
                     .fill(
                         LinearGradient(
                             colors: [
-                                Color.accentColor,
-                                Color.accentColor.opacity(0.78)
+                                DesignTokens.Colors.accentPrimary,
+                                DesignTokens.Colors.accentPrimary.opacity(0.78)
                             ],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing

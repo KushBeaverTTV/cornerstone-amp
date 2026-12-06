@@ -656,6 +656,47 @@ final class AudioEngine {
         volumeState.getVolume(for: app.id)
     }
 
+    // MARK: - Master Boost
+
+    /// Gain applied to every app on top of its own volume and boost.
+    /// Held at 300% after every launch until the speaker warning is confirmed.
+    var masterBoost: Float {
+        AppSettings.allowedMasterBoost(settingsManager.appSettings.masterBoost, ceiling: boostCeiling)
+    }
+
+    /// Most total boost any app can get. Back to `.safe` on every launch; never saved.
+    private(set) var boostCeiling: AppSettings.BoostCeiling = .safe
+
+    /// Raises the ceiling one step. Never raises the volume by itself: the all-apps boost stays
+    /// where it was held, and a playing app whose own boost was being held back is stepped down.
+    func raiseBoostCeiling() {
+        guard let next = boostCeiling.next else { return }
+        let held = masterBoost
+        let oldLimit = boostCeiling.limit
+        for tap in taps.values {
+            let app = tap.app
+            let current = volumeState.getBoost(for: app.id)
+            var level = current
+            while level != .x1, level.rawValue * held > oldLimit {
+                level = BoostLevel(rawValue: level.rawValue - 1) ?? .x1
+            }
+            if level != current {
+                volumeState.setBoost(for: app.id, to: level, identifier: app.persistenceIdentifier)
+            }
+        }
+        boostCeiling = next
+        setMasterBoost(held)
+    }
+
+    func setMasterBoost(_ value: Float) {
+        var appSettings = settingsManager.appSettings
+        appSettings.masterBoost = AppSettings.allowedMasterBoost(value, ceiling: boostCeiling)
+        settingsManager.appSettings = appSettings
+        for (pid, tap) in taps {
+            tap.volume = effectiveVolume(for: pid, deviceUIDs: tap.currentDeviceUIDs)
+        }
+    }
+
     // MARK: - Boost
 
     func setBoost(for app: AudioApp, to boost: BoostLevel) {
@@ -675,7 +716,11 @@ final class AudioEngine {
     /// device's software gain; multi-destination routing keeps `appGain` alone
     /// because per-device software gain has no unambiguous meaning across fan-out.
     private func effectiveVolume(for pid: pid_t, deviceUIDs: [String]? = nil) -> Float {
-        let appGain = volumeState.getVolume(for: pid) * volumeState.getBoost(for: pid).rawValue
+        let appGain = volumeState.getVolume(for: pid) * AppSettings.totalBoost(
+            appBoost: volumeState.getBoost(for: pid).rawValue,
+            masterBoost: settingsManager.appSettings.masterBoost,
+            ceiling: boostCeiling
+        )
 
         guard let resolvedUIDs = deviceUIDs, resolvedUIDs.count == 1,
               let primaryUID = resolvedUIDs.first,
