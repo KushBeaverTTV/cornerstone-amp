@@ -123,12 +123,21 @@ struct MenuBarPopupView: View {
             }
             .padding(.bottom, DesignTokens.Spacing.xs)
 
+            MasterBoostRow(
+                value: Binding(
+                    get: { Double(audioEngine.masterBoost) },
+                    set: { audioEngine.setMasterBoost(Float($0)) }
+                ),
+                ceiling: audioEngine.boostCeiling,
+                onUnlock: { audioEngine.raiseBoostCeiling() }
+            )
+
             ScrollViewReader { proxy in
                 ScrollView {
                     mainContent(scrollProxy: proxy)
                 }
                 .scrollIndicators(.never)
-                .frame(maxHeight: popupDimensions.maxContentHeight)
+                .frame(maxHeight: popupDimensions.maxContentHeight - MasterBoostRow.reservedHeight)
                 .onChange(of: selectedRow) { _, newFocus in
                     guard let newFocus else { return }
                     withAnimation(DesignTokens.Animation.hover) {

@@ -52,7 +52,7 @@ struct ModeToggle: View {
             .frame(maxWidth: .infinity)
             .background(
                 RoundedRectangle(cornerRadius: DesignTokens.Dimensions.buttonRadius - 1)
-                    .fill(isSelected ? Color.accentColor.opacity(0.15) : (isHovered ? DesignTokens.Colors.hoverSurface : Color.clear))
+                    .fill(isSelected ? DesignTokens.Colors.accentPrimary.opacity(0.15) : (isHovered ? DesignTokens.Colors.hoverSurface : Color.clear))
             )
             .contentShape(Rectangle())
         }

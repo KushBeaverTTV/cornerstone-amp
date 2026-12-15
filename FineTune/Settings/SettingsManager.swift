@@ -56,6 +56,39 @@ nonisolated struct AppSettings: Codable, Equatable {
     // Popup
     var popupSize: MenuBarPopupSize = .comfortable  // Overall menu bar popup size and density
 
+    // Cornerstone
+    var cornerstoneLook: Bool = true               // Black, yellow and white look; off follows macOS
+    var masterBoost: Float = 1.0                   // Gain applied to every app on top of its own (1.0...3.6)
+
+    /// How much total boost (all-apps × per-app) is allowed. Resets to `.safe` every launch; never saved.
+    enum BoostCeiling: Int, Comparable {
+        case safe      // 300%, no warning needed
+        case high      // 360%, after the speaker warning
+
+        var limit: Float {
+            switch self {
+            case .safe: 3.0
+            case .high: 3.6
+            }
+        }
+
+        var next: BoostCeiling? { BoostCeiling(rawValue: rawValue + 1) }
+
+        static func < (lhs: BoostCeiling, rhs: BoostCeiling) -> Bool { lhs.rawValue < rhs.rawValue }
+    }
+
+    static func allowedMasterBoost(_ value: Float, ceiling: BoostCeiling) -> Float {
+        guard value.isFinite else { return 1.0 }
+        return min(max(value, 1.0), ceiling.limit)
+    }
+
+    /// Boost one app actually gets: its own 1x–4x times the all-apps boost, never past the ceiling.
+    static func totalBoost(appBoost: Float, masterBoost: Float, ceiling: BoostCeiling) -> Float {
+        let master = allowedMasterBoost(masterBoost, ceiling: ceiling)
+        guard appBoost.isFinite else { return master }
+        return min(max(appBoost, 1.0) * master, ceiling.limit)
+    }
+
     init() {}
 
     mutating func setUnifiedLoudnessEnabled(_ enabled: Bool) {
@@ -78,6 +111,9 @@ nonisolated struct AppSettings: Codable, Equatable {
         customShortcuts = try c.decodeIfPresent([String: ShortcutCodable].self, forKey: .customShortcuts) ?? [:]
         appearance = try c.decodeIfPresent(AppearancePreference.self, forKey: .appearance) ?? .system
         popupSize = try c.decodeIfPresent(MenuBarPopupSize.self, forKey: .popupSize) ?? .comfortable
+        cornerstoneLook = try c.decodeIfPresent(Bool.self, forKey: .cornerstoneLook) ?? true
+        let boost = try c.decodeIfPresent(Float.self, forKey: .masterBoost) ?? 1.0
+        masterBoost = Self.allowedMasterBoost(boost, ceiling: .high)
     }
 }
 
@@ -86,7 +122,9 @@ nonisolated struct AppSettings: Codable, Equatable {
 @Observable
 @MainActor
 final class SettingsManager {
-    private var settings: Settings
+    private var settings: Settings {
+        didSet { CornerstoneTheme.apply(settings.appSettings.cornerstoneLook) }
+    }
     private var saveTask: Task<Void, Never>?
     private let settingsURL: URL
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "FineTune", category: "SettingsManager")
@@ -192,7 +230,7 @@ final class SettingsManager {
     }
 
     init(directory: URL? = nil) {
-        let baseDir = directory ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!.appendingPathComponent("FineTune")
+        let baseDir = directory ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!.appendingPathComponent("CornerstoneAmp")
         self.settingsURL = baseDir.appendingPathComponent("settings.json")
         self.settings = Settings()
         loadFromDisk()

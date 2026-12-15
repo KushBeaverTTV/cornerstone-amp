@@ -178,7 +178,7 @@ private struct DropdownMenuItem<Item: Identifiable, ItemContent: View>: View whe
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(
                     RoundedRectangle(cornerRadius: 5)
-                        .fill(isHovered ? Color.accentColor.opacity(0.15) : Color.clear)
+                        .fill(isHovered ? DesignTokens.Colors.accentPrimary.opacity(0.15) : Color.clear)
                 )
                 .contentShape(Rectangle())
         }

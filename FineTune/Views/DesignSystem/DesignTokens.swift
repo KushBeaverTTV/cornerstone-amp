@@ -17,9 +17,21 @@ enum DesignTokens {
     /// dynamic colors sharing a name silently resolve to the same instance.
     /// `DesignTokensDynamicResolutionTests` enforces uniqueness by asserting
     /// per-token RGBA values.
+    /// Colors the Cornerstone look replaces, keyed by token name.
+    static let cornerstoneOverrides: [String: NSColor] = [
+        "popupOverlay": NSColor.black.withAlphaComponent(0.88),
+        "recessedBackground": NSColor.black.withAlphaComponent(0.55),
+        "menuBorder": CornerstoneTheme.yellow.withAlphaComponent(0.30),
+        "menuBorderHover": CornerstoneTheme.yellow.withAlphaComponent(0.70),
+        "glassRowBorder": NSColor.white.withAlphaComponent(0.14),
+        "glassRowBorderHover": CornerstoneTheme.yellow.withAlphaComponent(0.55),
+        "hudBorder": CornerstoneTheme.yellow.withAlphaComponent(0.45),
+    ]
+
     static func dynamicColor(name: String, light: NSColor, dark: NSColor) -> Color {
         Color(nsColor: NSColor(name: NSColor.Name(name)) { appearance in
-            appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light
+            if CornerstoneTheme.isOn, let override = cornerstoneOverrides[name] { return override }
+            return appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light
         })
     }
 
@@ -52,13 +64,13 @@ enum DesignTokens {
         static let interactiveActive: Color = .primary
 
         /// System accent color for selections and primary actions
-        static let accentPrimary: Color = .accentColor
+        static let accentPrimary = Color(nsColor: CornerstoneTheme.accent)
 
         /// Mute button active (muted state) - red for visibility
         static let mutedIndicator = Color(nsColor: .systemRed).opacity(0.85)
 
         /// Default device indicator - uses accent color
-        static let defaultDevice: Color = .accentColor
+        static let defaultDevice = Color(nsColor: CornerstoneTheme.accent)
 
         // MARK: Separators & Borders
 
@@ -77,7 +89,7 @@ enum DesignTokens {
         static let sliderTrack: Color = .primary.opacity(0.15)
 
         /// Slider filled track - uses accent color
-        static let sliderFill: Color = .accentColor
+        static let sliderFill = Color(nsColor: CornerstoneTheme.accent)
 
         /// Slider thumb
         static let sliderThumb: Color = .white
@@ -247,10 +259,14 @@ enum DesignTokens {
         // MARK: VU Meter (Professional audio standard - NOT themed)
 
         /// VU meter green segments (bars 0-3, safe levels)
-        static let vuGreen = Color(red: 0.20, green: 0.78, blue: 0.40)
+        static let vuGreen = Color(nsColor: NSColor(name: NSColor.Name("vuGreen")) { _ in
+            CornerstoneTheme.isOn ? NSColor.white.withAlphaComponent(0.9) : NSColor(srgbRed: 0.20, green: 0.78, blue: 0.40, alpha: 1)
+        })
 
         /// VU meter yellow segments (bars 4-5, caution)
-        static let vuYellow = Color(red: 0.95, green: 0.75, blue: 0.20)
+        static let vuYellow = Color(nsColor: NSColor(name: NSColor.Name("vuYellow")) { _ in
+            CornerstoneTheme.isOn ? CornerstoneTheme.yellow : NSColor(srgbRed: 0.95, green: 0.75, blue: 0.20, alpha: 1)
+        })
 
         /// VU meter orange segment (bar 6, warning)
         static let vuOrange = Color(red: 0.95, green: 0.50, blue: 0.20)
@@ -393,13 +409,13 @@ enum DesignTokens {
         // MARK: Corner Radii (rounded style - 10pt)
 
         /// Corner radius for popup
-        static let cornerRadius: CGFloat = 12
+        static var cornerRadius: CGFloat { CornerstoneTheme.isOn ? 4 : 12 }
 
         /// Corner radius for row cards (glass bars)
-        static let rowRadius: CGFloat = 10
+        static var rowRadius: CGFloat { CornerstoneTheme.isOn ? 3 : 10 }
 
         /// Corner radius for buttons/pickers
-        static let buttonRadius: CGFloat = 6
+        static var buttonRadius: CGFloat { CornerstoneTheme.isOn ? 2 : 6 }
 
         /// App/device icon size
         static let iconSize: CGFloat = 22
