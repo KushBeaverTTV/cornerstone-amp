@@ -1,148 +1,77 @@
 # Cornerstone Amp
 
-Per-app and all-apps volume boost for macOS, in the Cornerstone black, yellow and white look.
+![Cornerstone Amp](assets/banner.png)
 
-Cornerstone Amp is a fork of [FineTune](https://github.com/ronitsingh10/FineTune) by Ronit Singh, used and shared under the [GPL-3.0](LICENSE). The audio engine is FineTune's work.
+Per-app and all-apps volume control for macOS, in the Cornerstone black, yellow and white look.
+
+Cornerstone Amp is a modified version of [FineTune](https://github.com/ronitsingh10/FineTune) by Ronit Singh. The audio engine, the per-app controls, routing, EQ and AutoEQ are FineTune's work. This fork is shared under the [GPL-3.0](LICENSE). See [NOTICE.md](NOTICE.md) for the copyright lines and the list of changes.
+
+> **Modified version.** Changed by Kush Beaver Productionz from 5 December 2026 onward. The changes are the Cornerstone look, the All Apps boost, the app identity and the update settings. Details below.
 
 ## What this fork changes
 
-- **Cornerstone Look**: true black panels, yellow accents and meters, white text, sharp corners. Switch it off in Settings → General to follow macOS light, dark and accent color.
-- **All Apps boost**: one slider at the top of the popup that makes every app louder, up to 300%. Clicking the lock and confirming a speaker warning allows up to 360%, the hard maximum; that resets every time the app starts. Each app's own 1x–4x boost button still works, but an app's total boost never passes the current limit.
-- **Own identity**: its own name, icon, app ID (`com.cornerstone.amp`), settings folder and `cornerstone-amp://` URL scheme, so it can sit beside FineTune.
-- **No updater**: FineTune's update feed is removed so the original cannot replace this build.
+Compared with FineTune 1.9.0, the base of this fork:
+
+- **Cornerstone Look.** Black panels, yellow accents and white text. Turn it off in Settings → General to follow macOS light, dark and accent colours.
+- **All Apps boost.** One slider at the top of the popup raises the volume of every app. It goes up to 300% by default. Clicking the lock and confirming a speaker warning allows up to 360%. The limit resets each time the app starts.
+- **Each app's own boost still works.** The 1x–4x boost on an app still works, but an app's total boost never goes above the current limit.
+- **Own identity.** Its own name and icon, the app ID `com.cornerstone.amp`, the settings folder `~/Library/Application Support/CornerstoneAmp` and the URL scheme `cornerstone-amp://`. It can sit next to FineTune.
+- **No update feed.** The Sparkle updater is not started, and this build has no update feed. The app will not replace itself with FineTune. You get new versions by downloading them from this repository.
+
+Everything else is FineTune 1.9.0 as it was: per-app volume, routing, EQ, AutoEQ, device priority and the keyboard shortcuts.
 
 ## Install
 
-1. Download `CornerstoneAmp.dmg` from [Releases](https://github.com/KushBeaverTTV/cornerstone-amp/releases) and drag the app into Applications.
-2. The build is not signed with an Apple Developer ID, so run this once in Terminal:
-   ```
-   xattr -dr com.apple.quarantine "/Applications/Cornerstone Amp.app"
-   ```
-3. Open it and allow **Screen & System Audio Recording** when macOS asks.
-
-Requires macOS 15.4 or later.
-
----
-
-The original FineTune README follows.
-
-<p align="center">
-  <a href="https://github.com/ronitsingh10/FineTune/releases/latest"><img src="https://img.shields.io/github/v/release/ronitsingh10/FineTune?style=for-the-badge&labelColor=1c1c1e&color=0A84FF&logo=github&logoColor=white" alt="Latest Release"></a>
-  <a href="https://github.com/ronitsingh10/FineTune/releases"><img src="https://img.shields.io/github/downloads/ronitsingh10/FineTune/total?style=for-the-badge&labelColor=1c1c1e&color=3a3a3c" alt="Downloads"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-3a3a3c?style=for-the-badge&labelColor=1c1c1e" alt="License: GPL v3"></a>
-  <a href="https://ko-fi.com/ronitsingh10"><img src="https://img.shields.io/badge/Tip_on_Ko--fi-FF5E5B?style=for-the-badge&labelColor=1c1c1e&logo=ko-fi&logoColor=white" alt="Tip on
-  Ko-fi"></a>
-  <a href="https://www.apple.com/macos/"><img src="https://img.shields.io/badge/macOS-15%2B-3a3a3c?style=for-the-badge&labelColor=1c1c1e&logo=apple&logoColor=white" alt="macOS 15+"></a>
-</p>
-
-<p align="center">
-  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
-</p>
-
-<p align="center">
-  <img src="assets/screenshot-main.png" alt="FineTune popup showing per-app volume control, multi-device output routing with picker popover, AutoEQ headphone correction, and device-level volume sliders" width="700">
-</p>
-<p align="center">
-  <img src="assets/screenshot-eq.png" alt="FineTune showing the Brave Browser app row expanded with the EQ panel open and a Vocal Clarity preset selected" width="700">
-</p>
-
-## Install
-
-**Homebrew** (recommended)
+**From a release.** Download `CornerstoneAmp.dmg` from the [releases page](https://github.com/KushBeaverTTV/cornerstone-amp/releases) and drag the app into Applications. The app is not signed with an Apple Developer ID. Run this once in Terminal before you open it:
 
 ```bash
-brew install --cask finetune
+xattr -dr com.apple.quarantine "/Applications/Cornerstone Amp.app"
 ```
 
-**Manual** — [Download latest release](https://github.com/ronitsingh10/FineTune/releases/latest)
-
-## Quick Start
-
-1. Install FineTune and launch it from your Applications folder
-2. Grant **Screen & System Audio Recording** permission when prompted
-3. Click the FineTune icon in your menu bar. Apps playing audio appear automatically.
-
-That's it. Adjust sliders, route audio, and explore EQ from the menu bar.
-
-> **Tip:** Want FineTune to auto-switch to a specific device when you connect it? Open edit mode (pencil icon) and drag it above the built-in speakers. This is a one-time setup. Your preferred order is saved permanently.
-
-## Features
-
-### 🎚 Volume Control
-- **Per-app volume** — Individual sliders and mute for each application
-- **Per-app volume boost** — 2x / 3x / 4x gain presets
-- **Pinned apps** — Keep apps visible in the menu bar even when they're not playing, so you can configure volume, EQ, and routing in advance
-- **Ignore apps** — Completely disengage FineTune from specific apps. Tears down the audio tap so the app returns to normal macOS audio
-- **Scroll-wheel volume** — Hover any slider in the popup, the HUD, or the EQ panel and scroll to adjust.
-
-### ⌨️ Keyboard
-- **Global volume hotkeys** — Bind your own keys to **App Volume Up**, **App Volume Down**, and **App Mute** from Settings → Shortcuts. The "app" is whichever is currently making sound, so volume-down while a YouTube tab plays behind a foreground Terminal turns down YouTube, not the terminal. If nothing is audible, the hotkey falls through to the frontmost app.
-- **Toggle the popup from anywhere** — Bind a hotkey to **Toggle FineTune Popup** and the menu bar opens or closes on demand, including from full-screen apps.
-- **Configurable step size** — Pick **Coarse / Normal / Fine / Extra-Fine** under Settings → Shortcuts → Volume Step. The same setting governs the F10–F12 media keys, the global hotkeys, and the popup's arrow-key navigation.
-- **Hold to ramp, auto-unmute on volume-up** — Holding App Volume Up or Down emits repeats the way macOS does for arrow keys. Volume-up while muted unmutes and sets the new level in one keystroke.
-- **Drive the popup with the keyboard** — Once the popup is open, **↑ / ↓** move between rows, **← / →** adjusts the focused row's volume (Shift = 2× step), **M** toggles mute, **Return / Space** activates, **Tab** switches between Output and Input device tabs, **Esc** closes. The focused row autoscrolls to center as you arrow through.
-
-### 🔀 Audio Routing
-- **Multi-device output** — Route audio to multiple devices simultaneously
-- **Audio routing** — Send apps to different outputs or follow system default
-- **Device priority** — Choose which device FineTune switches to when a new device connects; auto-fallback on disconnect
-- **Auto-restore** — When a device reconnects, apps automatically return to it with their volume, routing, and EQ intact
-
-### 🎛 EQ & Correction
-- **10-band EQ** — 20 presets across 5 categories
-- **User EQ presets** — Save, rename, and manage custom EQ configurations per app
-- **AutoEQ headphone correction** — Search thousands of headphone profiles or import your own ParametricEQ.txt files for per-device frequency response correction
-- **Loudness compensation** — Automatic bass and treble correction at low volumes using ISO 226:2023 equal-loudness contours, with real-time level management to keep perceived loudness consistent
-
-### 🖥 Devices & System
-- **Input device control** — Monitor and adjust microphone levels
-- **Alert volume** — Control macOS notification and alert volume from settings
-- **Smart volume backend** — FineTune auto-picks hardware, DDC, or software volume per device. If the hardware slider on a USB DAC or HDMI output doesn't actually control level, force software volume from the device inspector and FineTune remembers the choice for that device
-- **Device inspector** — Tap the info button on any device row for sample rate (with picker), transport, UID copy, hog-mode banner, and the software-volume override
-- **Hide devices** — Eye toggle in edit mode hides output and input devices you don't want in the list, mirroring the app-hide flow
-- **Bluetooth device management** — Connect paired devices directly from the menu bar
-- **Monitor speaker control** — Adjust volume on external displays via DDC
-- **Media keys & Volume HUD** — Opt-in F10–F12 control for the default output device, with a Tahoe-style or Classic-style on-screen HUD. The write goes through FineTune's volume pipeline, so keys keep working on USB interfaces and HDMI outputs where macOS's own keys are greyed out because the hardware slider is broken.
-- **Dynamic menu bar icon** — Pick from four styles in Settings (Default, Speaker, Waveform, Equalizer). The **Speaker** style tracks volume live (zero / low / mid / high glyphs) and switches to a slashed speaker when muted. All styles briefly flash the new output's SF Symbol on device switch. Changing style applies instantly, no relaunch required.
-- **Menu bar app** — Lightweight, always accessible
-- **URL schemes** — Automate volume, mute, device routing, and more from scripts
-
-### 🎨 Appearance
-- **Light or Dark theme** — Settings → General → Theme matches macOS or locks FineTune to Light or Dark. The menu bar popup, every popover, and the volume HUD switch immediately.
-- **Popup density** — Settings → General → Popup Size picks **Compact / Comfortable / Spacious** with a live tile preview. Compact fits more apps on small screens; Spacious gives bigger hit areas for trackpads.
-
-## Documentation
-
-- **[AutoEQ & Headphone Correction](guide/autoeq.md)** — Apply frequency correction from the [AutoEQ](https://github.com/jaakkopasanen/AutoEq) project, import [EqualizerAPO](https://sourceforge.net/projects/equalizerapo/) profiles, or browse [autoeq.app](https://www.autoeq.app/)
-- **[URL Schemes](guide/url-schemes.md)** — Automate FineTune from Terminal, [Shortcuts](https://support.apple.com/guide/shortcuts-mac), [Raycast](https://raycast.com), or scripts
-- **[Troubleshooting](guide/troubleshooting.md)** — Permission issues, missing apps, audio problems
-
-## Contributing
-
-- **Star this repo** — Help others discover FineTune
-- **Report bugs** — [Open an issue](https://github.com/ronitsingh10/FineTune/issues)
-- **Contribute code** — See [CONTRIBUTING.md](CONTRIBUTING.md)
-
-### Build from Source
+**From source.** You need Xcode and macOS 15.4 or later.
 
 ```bash
-git clone https://github.com/ronitsingh10/FineTune.git
-cd FineTune
+git clone https://github.com/KushBeaverTTV/cornerstone-amp.git
+cd cornerstone-amp
 open FineTune.xcodeproj
 ```
 
-## Requirements
+Select the **FineTune** scheme and run it. The app is called Cornerstone Amp. If Xcode asks for a signing team, select one. The project does not set a team.
 
-- macOS 15.0 (Sequoia) or later
-- Audio capture permission (prompted on first launch)
+## First run
 
-## Support
+1. Open Cornerstone Amp. It lives in the menu bar.
+2. When macOS asks, allow **Screen & System Audio Recording**. The app needs it to control the volume of other apps.
+3. Click the menu bar icon. Apps that are playing sound appear by themselves.
 
-FineTune is free and open source, forever. If it made your day a little easier, you can buy me a coffee — but genuinely not expected 🙏
+## Configure
 
-[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/ronitsingh10)
+Open **Settings** from the popup.
 
+- **General:** launch at login, Cornerstone Look, theme (used when Cornerstone Look is off) and popup size.
+- **Shortcuts:** global volume keys, popup toggle and volume step size, as in FineTune.
 
-## License
+Automation through the URL scheme is described in [guide/url-schemes.md](guide/url-schemes.md).
 
-[GPL v3](LICENSE)
+## Troubleshooting
+
+- **The app does not show up or cannot see audio.** Check that Screen & System Audio Recording is allowed for Cornerstone Amp in System Settings → Privacy & Security.
+- **Apps are missing from the list.** Apps appear once they play sound. Pinned apps stay in the list.
+- **Other problems.** [guide/troubleshooting.md](guide/troubleshooting.md) is FineTune's original guide. The steps are the same. Use `cornerstone-amp://` where it says `finetune://`.
+
+## What is not finished
+
+- The fork has no update check. Watch this repository for new releases.
+- The Updates settings code from FineTune is still in the source, but it is not shown in Settings. It is not used. Whether to remove it is open.
+- The app has not been built or run on a Mac in this fork's current state. See the pull request for what was and was not checked.
+- The `guide/` pages are FineTune's original documentation. Their names and screenshots still say FineTune in places.
+
+## Where this came from and why
+
+FineTune by [Ronit Singh](https://github.com/ronitsingh10) is the base of this fork, under the same GPL-3.0 licence. FineTune's author accepts donations through the links in its own project. The About tab in this app has a button labelled "Donate to FineTune" that goes to that page. It is FineTune's, not this fork's.
+
+This fork changes the look, the boost limits and the identity. The audio engine is kept as FineTune built it.
+
+## Licence
+
+Cornerstone Amp is licensed under the [GNU General Public License v3.0](LICENSE). The copyright lines are in [NOTICE.md](NOTICE.md).
